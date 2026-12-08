@@ -19,9 +19,8 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     setBusy(true)
     try {
       if (f.type === 'application/pdf') {
-        const pdfjs = await import('pdfjs-dist')
-        const worker = await import('pdfjs-dist/build/pdf.worker.mjs')
-        pdfjs.GlobalWorkerOptions.workerSrc = worker.default
+const pdfjs = await import('pdfjs-dist')
+pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
         const buf = await f.arrayBuffer()
         const pdf = await pdfjs.getDocument({ data: buf }).promise
         let out = ''

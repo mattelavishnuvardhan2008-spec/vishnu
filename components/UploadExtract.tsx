@@ -23,20 +23,42 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     try {
       if (f.type === 'application/pdf') {
         const pdfjs = await import('pdfjs-dist')
-        // Load worker from CDN to avoid Vercel build errors
         pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
         const buf = await f.arrayBuffer()
         const pdf = await pdfjs.getDocument({ data: buf }).promise
+        
         let out = ''
         for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i)
           const content = await page.getTextContent()
-          out += content.items.map((it: any) => it.str).join(' ') + '\n\n'
+          
+          let lastY = -1
+          let pageText = ''
+
+          // This loop detects line breaks by checking Y-coordinates
+          for (const item of content.items) {
+            if (!('str' in item)) continue
+            const y = item.transform[5] // Y coordinate of the text
+            const str = item.str
+
+            // If the Y coordinate changes, it means we moved to a new line
+            if (lastY !== -1 && Math.abs(y - lastY) > 2) {
+              pageText += '\n'
+            } else if (pageText.length > 0 && !pageText.endsWith('\n')) {
+              // Otherwise, it's the same line, add a space
+              pageText += ' '
+            }
+
+            pageText += str
+            lastY = y
+          }
+          out += pageText + '\n\n'
         }
         setText(out)
       } else {
         const { createWorker } = await import('tesseract.js')
         const worker = await createWorker('eng')
+        // Tesseract naturally adds line breaks for images
         const { data: { text } } = await worker.recognize(f)
         await worker.terminate()
         setText(text)
@@ -76,13 +98,12 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     setBusy(false)
     
     if (error) {
-      // This alert will tell you exactly why it failed (e.g. RLS policy issue)
       alert("Error saving to database: " + error.message)
     } else { 
       setText('')
       setTitle('')
       setFile(null)
-      router.refresh() // Updates the admin list immediately
+      router.refresh()
       alert("Saved successfully!")
     }
   }

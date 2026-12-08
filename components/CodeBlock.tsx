@@ -11,7 +11,10 @@ export function CodeBlock({ code, language = 'plaintext', filename }: { code: st
 
   useEffect(() => {
     let cancelled = false
-    codeToHtml(code, { lang: language as any, theme: 'github-dark' }).then((result) => {
+    codeToHtml(code, { 
+      lang: language as any, 
+      theme: 'github-light' // Changed to light theme for readability
+    }).then((result) => {
       if (!cancelled) setHtml(result)
     })
     return () => { cancelled = true }
@@ -38,25 +41,28 @@ export function CodeBlock({ code, language = 'plaintext', filename }: { code: st
   const label = LANGUAGE_LABELS[language] ?? language
 
   return (
-    <div className="group relative my-4 overflow-hidden rounded-xl border border-blue-darkest bg-blue-darkest shadow-md">
-      <div className="flex items-center justify-between border-b border-white/10 bg-black/20 px-4 py-2">
-        <span className="font-mono text-xs font-medium tracking-wide text-blue-lighter">
+    <div className="group relative my-4 overflow-hidden rounded-xl border-2 border-blue-darkest bg-blue-lightest shadow-sm">
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-blue-darkest bg-blue-lighter/30 px-4 py-2">
+        <span className="font-mono text-xs font-bold tracking-wide text-blue-darkest">
           {filename ?? label}
         </span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-blue-lighter transition hover:bg-white/10 hover:text-white active:scale-95"
+          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-blue-darkest transition hover:bg-blue-darkest hover:text-white active:scale-95"
         >
           {copied ? (
-            <><CheckIcon /><span className="text-blue-mid font-semibold">Copied</span></>
+            <><CheckIcon /><span className="font-bold">Copied</span></>
           ) : (
             <><CopyIcon /><span>Copy</span></>
           )}
         </button>
       </div>
+      
+      {/* Code Body */}
       <div
         className="overflow-x-auto p-4 text-sm leading-relaxed [&_pre]:!bg-transparent [&_code]:font-mono"
-        dangerouslySetInnerHTML={{ __html: html || `<pre class="text-white">${escapeHtml(code)}</pre>` }}
+        dangerouslySetInnerHTML={{ __html: html || `<pre class="text-blue-darkest">${escapeHtml(code)}</pre>` }}
       />
     </div>
   )

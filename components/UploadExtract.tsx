@@ -11,7 +11,9 @@ export function UploadExtract({ subject }: { subject: Subject }) {
   const [language, setLanguage] = useState('python')
   const [file, setFile] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
+  
   const supabase = createClient()
+  const router = useRouter()
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
@@ -20,7 +22,8 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     setBusy(true)
     try {
       if (f.type === 'application/pdf') {
-const pdfjs = await import('pdfjs-dist')
+        const pdfjs = await import('pdfjs-dist')
+        // Load worker from CDN to avoid Vercel build errors
         pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
         const buf = await f.arrayBuffer()
         const pdf = await pdfjs.getDocument({ data: buf }).promise
@@ -38,13 +41,19 @@ const pdfjs = await import('pdfjs-dist')
         await worker.terminate()
         setText(text)
       }
+    } catch (error) {
+      alert("Error extracting text from file.")
+      console.error(error)
     } finally {
       setBusy(false)
     }
   }
 
   async function save(publish: boolean) {
-    if (!text.trim() || !title.trim()) return
+    if (!text.trim() || !title.trim()) {
+      alert("Please provide a title and ensure there is code/text to save.")
+      return
+    }
     setBusy(true)
     let original_file_url: string | null = null
 
@@ -55,31 +64,89 @@ const pdfjs = await import('pdfjs-dist')
     }
 
     const { error } = await supabase.from('snippets').insert({
-      subject, week, title, language, code: text, original_file_url, is_published: publish,
+      subject, 
+      week, 
+      title, 
+      language, 
+      code: text, 
+      original_file_url, 
+      is_published: publish,
     })
+    
     setBusy(false)
-    if (!error) { setText(''); setTitle(''); setFile(null) }
+    
+    if (error) {
+      // This alert will tell you exactly why it failed (e.g. RLS policy issue)
+      alert("Error saving to database: " + error.message)
+    } else { 
+      setText('')
+      setTitle('')
+      setFile(null)
+      router.refresh() // Updates the admin list immediately
+      alert("Saved successfully!")
+    }
   }
 
   return (
     <div className="space-y-4 rounded-xl border border-blue-lighter bg-white p-6 shadow-sm">
-      <input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={handleFile} className="text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-lighter/30 file:px-4 file:py-2 file:text-blue-darkest file:font-semibold hover:file:bg-blue-lighter/50" />
-      <p className="text-xs font-medium text-blue-mid">OCR may misread code — review the extracted text before publishing.</p>
-      {busy && <p className="text-xs text-blue-darkest">Extracting…</p>}
+      <input 
+        type="file" 
+        accept=".pdf,.png,.jpg,.jpeg" 
+        onChange={handleFile} 
+        className="text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-lighter/30 file:px-4 file:py-2 file:text-blue-darkest file:font-semibold hover:file:bg-blue-lighter/50" 
+      />
       
-      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Extracted text will appear here…" className="h-64 w-full rounded-lg border border-blue-lighter bg-blue-lightest/30 p-3 font-mono text-xs text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid" />
+      <p className="text-xs font-medium text-blue-mid">
+        OCR may misread code — review the extracted text before publishing.
+      </p>
+      
+      {busy && <p className="text-xs text-blue-darkest animate-pulse">Processing/Extracting… Please wait</p>}
+      
+      <textarea 
+        value={text} 
+        onChange={(e) => setText(e.target.value)} 
+        placeholder="Extracted text will appear here…" 
+        className="h-64 w-full rounded-lg border border-blue-lighter bg-blue-lightest/30 p-3 font-mono text-xs text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid" 
+      />
       
       <div className="flex gap-2">
-        <input type="number" min={1} value={week} onChange={(e) => setWeek(+e.target.value)} className="w-20 rounded-lg border border-blue-lighter px-3 py-2 text-sm text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid" />
-        <input value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 rounded-lg border border-blue-lighter px-3 py-2 text-sm text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid" placeholder="Title" />
-        <select value={language} onChange={(e) => setLanguage(e.target.value)} className="rounded-lg border border-blue-lighter px-3 py-2 text-sm text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid">
+        <input 
+          type="number" 
+          min={1} 
+          value={week} 
+          onChange={(e) => setWeek(+e.target.value)} 
+          className="w-20 rounded-lg border border-blue-lighter px-3 py-2 text-sm text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid" 
+        />
+        <input 
+          value={title} 
+          onChange={(e) => setTitle(e.target.value)} 
+          className="flex-1 rounded-lg border border-blue-lighter px-3 py-2 text-sm text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid" 
+          placeholder="Title (e.g. Week 1 Pandas)" 
+        />
+        <select 
+          value={language} 
+          onChange={(e) => setLanguage(e.target.value)} 
+          className="rounded-lg border border-blue-lighter px-3 py-2 text-sm text-blue-darkest focus:outline-none focus:ring-2 focus:ring-blue-mid"
+        >
           {['python','c','cpp','java','javascript','typescript','sql','bash','plaintext'].map(l => <option key={l}>{l}</option>)}
         </select>
       </div>
       
       <div className="flex gap-2 pt-2">
-        <button onClick={() => save(false)} disabled={busy} className="rounded-lg border border-blue-darkest px-4 py-2 text-sm font-semibold text-blue-darkest hover:bg-blue-lightest">Save draft</button>
-        <button onClick={() => save(true)} disabled={busy} className="rounded-lg bg-blue-darkest px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-darkest/90">Publish</button>
+        <button 
+          onClick={() => save(false)} 
+          disabled={busy} 
+          className="rounded-lg border border-blue-darkest px-4 py-2 text-sm font-semibold text-blue-darkest hover:bg-blue-lightest disabled:opacity-50"
+        >
+          Save draft
+        </button>
+        <button 
+          onClick={() => save(true)} 
+          disabled={busy} 
+          className="rounded-lg bg-blue-darkest px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-darkest/90 disabled:opacity-50"
+        >
+          Publish
+        </button>
       </div>
     </div>
   )

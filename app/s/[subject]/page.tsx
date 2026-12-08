@@ -11,7 +11,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
   const supabase = await createClient()
   const { data: snippets } = await supabase.from('snippets').select('*').eq('subject', subject).eq('is_published', true).order('week', { ascending: true })
 
-  const weeks = (snippets ?? []).reduce<Record<number, typeof snippets>>((acc, s) => {
+ const weeks = (snippets ?? []).reduce<Record<number, any[]>>((acc, s) => {
       acc[s.week] = acc[s.week] ? [...acc[s.week], s] : [s]
       return acc
   }, {})

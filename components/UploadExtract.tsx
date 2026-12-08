@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Subject } from '@/lib/constants'
+import { useRouter } from 'next/navigation'
 
 export function UploadExtract({ subject }: { subject: Subject }) {
   const [text, setText] = useState('')

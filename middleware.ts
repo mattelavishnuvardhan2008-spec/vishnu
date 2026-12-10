@@ -11,7 +11,6 @@ export async function middleware(request: NextRequest) {
     {
       cookies: {
         getAll: () => request.cookies.getAll(),
-        // Added type definition here as well
         setAll: (cookiesToSet: { name: string, value: string, options: any }[]) => 
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options)
@@ -21,7 +20,10 @@ export async function middleware(request: NextRequest) {
   )
 
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.redirect(new URL('/login', request.url))
+  
+  // Redirects unauthorized users to the new home page (Login Card)
+  if (!user) return NextResponse.redirect(new URL('/', request.url))
+  
   return response
 }
 

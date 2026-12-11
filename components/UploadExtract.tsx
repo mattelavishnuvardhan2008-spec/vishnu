@@ -24,8 +24,8 @@ export function UploadExtract({ subject }: { subject: Subject }) {
       if (f.type === 'application/pdf') {
         const pdfjs = await import('pdfjs-dist')
         
-        // Using unpkg CDN - more reliable for Next.js
-        pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
+        // Using cdnjs - highly reliable and supports .mjs
+        pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
         
         const buf = await f.arrayBuffer()
         const pdf = await pdfjs.getDocument({ data: buf }).promise
@@ -38,11 +38,13 @@ export function UploadExtract({ subject }: { subject: Subject }) {
           let lastY = -1
           let pageText = ''
 
+          // Loop to detect line breaks using Y-coordinates
           for (const item of content.items) {
             if (!('str' in item)) continue
-            const y = item.transform[5]
+            const y = item.transform[5] // Y coordinate
             const str = item.str
 
+            // If the Y coordinate changes, we moved to a new line
             if (lastY !== -1 && Math.abs(y - lastY) > 2) {
               pageText += '\n'
             } else if (pageText.length > 0 && !pageText.endsWith('\n')) {
@@ -56,7 +58,7 @@ export function UploadExtract({ subject }: { subject: Subject }) {
         }
         setText(out)
       } else {
-        // OCR for images
+        // OCR for images (PNG/JPG)
         const { createWorker } = await import('tesseract.js')
         const worker = await createWorker('eng')
         const { data: { text } } = await worker.recognize(f)
@@ -64,7 +66,6 @@ export function UploadExtract({ subject }: { subject: Subject }) {
         setText(text)
       }
     } catch (error: any) {
-      // Improved error handling to tell you exactly what failed
       console.error("Extraction error:", error)
       
       if (error.name === 'PasswordException') {

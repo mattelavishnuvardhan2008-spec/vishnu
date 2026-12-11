@@ -23,7 +23,10 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     try {
       if (f.type === 'application/pdf') {
         const pdfjs = await import('pdfjs-dist')
-        pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
+        
+        // Using unpkg CDN - more reliable for Next.js
+        pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
+        
         const buf = await f.arrayBuffer()
         const pdf = await pdfjs.getDocument({ data: buf }).promise
         
@@ -35,17 +38,14 @@ export function UploadExtract({ subject }: { subject: Subject }) {
           let lastY = -1
           let pageText = ''
 
-          // This loop detects line breaks by checking Y-coordinates
           for (const item of content.items) {
             if (!('str' in item)) continue
-            const y = item.transform[5] // Y coordinate of the text
+            const y = item.transform[5]
             const str = item.str
 
-            // If the Y coordinate changes, it means we moved to a new line
             if (lastY !== -1 && Math.abs(y - lastY) > 2) {
               pageText += '\n'
             } else if (pageText.length > 0 && !pageText.endsWith('\n')) {
-              // Otherwise, it's the same line, add a space
               pageText += ' '
             }
 
@@ -56,16 +56,24 @@ export function UploadExtract({ subject }: { subject: Subject }) {
         }
         setText(out)
       } else {
+        // OCR for images
         const { createWorker } = await import('tesseract.js')
         const worker = await createWorker('eng')
-        // Tesseract naturally adds line breaks for images
         const { data: { text } } = await worker.recognize(f)
         await worker.terminate()
         setText(text)
       }
-    } catch (error) {
-      alert("Error extracting text from file.")
-      console.error(error)
+    } catch (error: any) {
+      // Improved error handling to tell you exactly what failed
+      console.error("Extraction error:", error)
+      
+      if (error.name === 'PasswordException') {
+        alert("This PDF is password-protected. Please unlock it and try again.")
+      } else if (error.name === 'InvalidPDFException') {
+        alert("This file is not a valid PDF or is corrupted.")
+      } else {
+        alert(`Error extracting text: ${error.message || "Unknown error"}`)
+      }
     } finally {
       setBusy(false)
     }
@@ -86,13 +94,7 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     }
 
     const { error } = await supabase.from('snippets').insert({
-      subject, 
-      week, 
-      title, 
-      language, 
-      code: text, 
-      original_file_url, 
-      is_published: publish,
+      subject, week, title, language, code: text, original_file_url, is_published: publish,
     })
     
     setBusy(false)

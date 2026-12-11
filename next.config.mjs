@@ -11,8 +11,8 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            // We include 'unsafe-eval' and 'unsafe-inline' because Tesseract.js (OCR) and PDF.js need them to run in the browser.
-            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self' data:;",
+            // Added cdnjs.cloudflare.com to script-src, connect-src, and worker-src
+            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdnjs.cloudflare.com blob:; font-src 'self' data:; worker-src 'self' blob: https://cdnjs.cloudflare.com;",
           },
           {
             key: 'X-Frame-Options',

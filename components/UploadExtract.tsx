@@ -20,12 +20,19 @@ export function UploadExtract({ subject }: { subject: Subject }) {
     if (!f) return
     setFile(f)
     setBusy(true)
+    
     try {
       if (f.type === 'application/pdf') {
         const pdfjs = await import('pdfjs-dist')
         
-        // Using cdnjs - highly reliable and supports .mjs
-        pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
+        // 1. Fetch the worker file as plain text from CDN
+        const workerUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
+        const response = await fetch(workerUrl)
+        const workerText = await response.text()
+        
+        // 2. Create a Blob URL to bypass strict MIME-type/CORS restrictions
+        const blob = new Blob([workerText], { type: 'application/javascript' })
+        pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob)
         
         const buf = await f.arrayBuffer()
         const pdf = await pdfjs.getDocument({ data: buf }).promise

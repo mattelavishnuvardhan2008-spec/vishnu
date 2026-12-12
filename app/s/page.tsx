@@ -16,16 +16,18 @@ export default function VisitorLanding() {
         {/* Main Content Container */}
         <div className="relative z-10 w-full max-w-4xl flex flex-col md:flex-row items-center justify-center gap-12">
           
-          {/* Custom Curved Arrow Pointing to Sidebar (Hidden on mobile) */}
-          <div className="hidden md:block absolute -left-12 top-1/2 -translate-y-1/2 opacity-80">
-            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M110 60C110 30 80 10 50 20C20 30 10 60 25 90" stroke="#0D47A1" strokeWidth="4" strokeLinecap="round" strokeDasharray="8 8" className="animate-[dash_3s_linear_infinite]"/>
-              <path d="M15 75L25 90L40 80" stroke="#0D47A1" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+          {/* Custom Straight Arrow Pointing Left (Hidden on mobile) */}
+          <div className="hidden md:flex absolute -left-16 top-1/2 -translate-y-1/2 items-center opacity-80">
+            <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Dashed line */}
+              <path d="M100 20 L15 20" stroke="#0D47A1" strokeWidth="4" strokeLinecap="round" strokeDasharray="8 8" className="animate-[dash_2s_linear_infinite]"/>
+              {/* Arrowhead */}
+              <path d="M25 10 L10 20 L25 30" stroke="#0D47A1" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
 
           {/* Glassmorphism Card */}
-          <div className="bg-white/60 backdrop-blur-xl border border-white/80 shadow-2xl shadow-blue-darkest/5 rounded-3xl p-10 md:p-16 max-w-lg w-full text-center relative">
+          <div className="bg-white/60 backdrop-blur-xl border border-white/80 shadow-2xl shadow-blue-darkest/5 rounded-3xl p-10 md:p-14 max-w-xl w-full text-center relative">
             
             <div className="mx-auto w-12 h-12 bg-blue-darkest text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-darkest/20">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -34,11 +36,12 @@ export default function VisitorLanding() {
               </svg>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-blue-darkest mb-4">
-              Welcome to the Code Hub
+            {/* Single Line Tagline */}
+            <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight text-blue-darkest mb-4 whitespace-nowrap">
+              Welcome to Class Code
             </h1>
             
-            <p className="text-base md:text-lg text-blue-darkest/70 font-medium mb-8 leading-relaxed">
+            <p className="text-sm md:text-base text-blue-darkest/70 font-medium mb-8 leading-relaxed max-w-sm mx-auto">
               Select a subject from the sidebar to instantly view, copy, and run your lab programs.
             </p>
 

@@ -8,36 +8,44 @@ export default function VisitorLanding() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 relative overflow-hidden">
         
         {/* Subtle background pattern (Dot grid) */}
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" 
-             style={{ backgroundImage: 'radial-gradient(#0D47A1 1px, transparent 1px)', backgroundSize: '24px 24px' }}>
-        </div>
+        <div 
+          className="absolute inset-0 z-0 opacity-[0.15] pointer-events-none" 
+          style={{ 
+            backgroundImage: 'radial-gradient(#0D47A1 1px, transparent 1px)', 
+            backgroundSize: '24px 24px' 
+          }}
+        />
 
-        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+        {/* Symmetric Centered Container */}
+        <div className="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto space-y-8 animate-in fade-in zoom-in duration-500">
           
-          {/* Animated Arrow (Hidden on mobile) */}
-          <div className="hidden md:flex items-center justify-center w-20 h-20 rounded-full bg-blue-lighter/30 text-blue-darkest animate-[pulse_2s_ease-in-out_infinite]">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="translate-x-1">
+          {/* Animated Arrow pointing left */}
+          <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-blue-lighter flex items-center justify-center text-blue-mid animate-[float_3s_ease-in-out_infinite]">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="-translate-x-1">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </div>
 
-          {/* Text Content */}
-          <div className="text-center md:text-left flex flex-col items-center md:items-start">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-blue-darkest mb-2 leading-tight">
+          {/* Typography */}
+          <div className="space-y-3">
+            <h1 className="text-5xl md:text-6xl font-black uppercase tracking-tight text-blue-darkest">
               Select any subject
             </h1>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-widest text-blue-mid uppercase mb-6">
+            <p className="text-xl md:text-2xl font-bold uppercase tracking-[0.25em] text-blue-mid">
               to copy code
-            </h2>
-            
-            {/* Helpful Tip Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-blue-lighter shadow-sm">
-              <span className="flex h-2 w-2 rounded-full bg-blue-mid animate-ping"></span>
-              <span className="text-sm font-semibold text-blue-darkest/80">
-                Tip: Click a subject on the left sidebar
-              </span>
-            </div>
+            </p>
+          </div>
+
+          {/* Professional Tip Badge */}
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/70 backdrop-blur-md border border-blue-lighter shadow-sm">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-mid opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-darkest"></span>
+            </span>
+            <span className="text-sm font-semibold text-blue-darkest/80 tracking-wide">
+              Click a subject on the left sidebar
+            </span>
           </div>
 
         </div>

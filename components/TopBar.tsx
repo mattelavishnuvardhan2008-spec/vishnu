@@ -2,36 +2,21 @@ export function TopBar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 h-12 flex items-center px-4 sm:px-6 border-b border-blue-darkest bg-blue-darkest shadow-md">
       
-      {/* Left side: Empty spacer to ensure perfect centering of the middle text */}
-      <div className="w-24"></div>
-
       {/* Center: Your Name */}
       <span className="absolute left-1/2 -translate-x-1/2 text-sm font-bold tracking-widest text-blue-lighter whitespace-nowrap">
         made by vishnuvardhan.dev
       </span>
 
-      {/* Right Side: GitHub Logo & Source Code Button */}
-      <div className="flex items-center gap-2 sm:gap-3 ml-auto">
-        {/* Standalone GitHub Logo */}
+      {/* Right Side: GitHub Logo */}
+      <div className="ml-auto flex items-center">
         <a 
           href="https://github.com/mattelavishnuvardhan2008-spec/vishnu" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="flex items-center justify-center p-1.5 rounded-md text-blue-lighter hover:text-white hover:bg-blue-mid/30 transition-colors"
+          className="flex items-center justify-center p-2 rounded-md text-blue-lighter hover:text-white hover:bg-blue-mid/30 transition-colors"
           aria-label="GitHub Repository"
         >
-          <GithubIcon className="w-5 h-5" />
-        </a>
-
-        {/* Source Code Button */}
-        <a 
-          href="https://github.com/mattelavishnuvardhan2008-spec/vishnu" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-md border border-blue-lighter px-3 py-1.5 text-xs font-semibold text-blue-lighter hover:bg-blue-mid/30 hover:text-white transition-colors"
-        >
-          <GithubIcon className="w-4 h-4" />
-          <span className="hidden sm:inline">Source Code</span>
+          <GithubIcon className="w-6 h-6" />
         </a>
       </div>
 

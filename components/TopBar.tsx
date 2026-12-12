@@ -4,14 +4,14 @@ export function TopBar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 h-12 flex items-center px-4 sm:px-6 border-b border-blue-darkest bg-blue-darkest shadow-md">
       
-      {/* Left Side: Home Button */}
+      {/* Left Side: Chrome-style Home Button */}
       <div className="flex items-center">
         <Link 
           href="/s" 
-          className="flex items-center justify-center p-2 rounded-md text-blue-lighter hover:text-white hover:bg-blue-mid/30 transition-colors"
+          className="flex items-center justify-center w-9 h-9 rounded-full text-blue-lighter hover:text-white hover:bg-white/10 transition-all duration-200"
           aria-label="Home"
         >
-          <HomeIcon className="w-5 h-5" />
+          <HomeIcon className="w-[18px] h-[18px]" />
         </Link>
       </div>
 
@@ -26,10 +26,10 @@ export function TopBar() {
           href="https://github.com/mattelavishnuvardhan2008-spec/vishnu" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="flex items-center justify-center p-2 rounded-md text-blue-lighter hover:text-white hover:bg-blue-mid/30 transition-colors"
+          className="flex items-center justify-center w-9 h-9 rounded-full text-blue-lighter hover:text-white hover:bg-white/10 transition-all duration-200"
           aria-label="GitHub Repository"
         >
-          <GithubIcon className="w-6 h-6" />
+          <GithubIcon className="w-5 h-5" />
         </a>
       </div>
 

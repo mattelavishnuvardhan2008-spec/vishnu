@@ -1,5 +1,4 @@
-export const revalidate = 60; // Cache the page for 60 seconds
-
+export const revalidate = 86400; // Cache for 1 day (86,400 seconds)
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { SUBJECTS, type Subject } from '@/lib/constants'

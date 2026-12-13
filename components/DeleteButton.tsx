@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-export function DeleteButton({ id }: { id: string }) {
+export function DeleteButton({ id, subject }: { id: string, subject: string }) {
   const [busy, setBusy] = useState(false)
   const supabase = createClient()
   const router = useRouter()
@@ -11,7 +11,18 @@ export function DeleteButton({ id }: { id: string }) {
   async function handleDelete() {
     if (!confirm('Are you sure you want to delete this code?')) return
     setBusy(true)
-    await supabase.from('snippets').delete().eq('id', id)
+    
+    const { error } = await supabase.from('snippets').delete().eq('id', id)
+    
+    if (!error) {
+      // CLEAR CACHE SO VISITORS SEE THE DELETION INSTANTLY
+      await fetch('/api/revalidate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: `/s/${subject}` }),
+      })
+    }
+    
     setBusy(false)
     router.refresh()
   }

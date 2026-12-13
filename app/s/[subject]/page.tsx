@@ -1,4 +1,5 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 60; // Cache the page for 60 seconds
+
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { SUBJECTS, type Subject } from '@/lib/constants'
@@ -18,7 +19,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
       return acc
   }, {})
 
-  // Extract just the week numbers for the right sidebar
   const weekNumbers = Object.keys(weeks).map(Number).sort((a, b) => a - b)
 
   return (
@@ -36,7 +36,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
           </div>
         ) : (
           weekNumbers.map((week) => (
-            // We added the id here so the navigator can jump to it
             <section key={week} id={`week-${week}`} className="mb-16 scroll-mt-20">
               <h2 className="mb-4 text-sm font-extrabold uppercase tracking-widest text-blue-darkest/60 flex items-center gap-3">
                 <span className="bg-blue-mid text-white px-2 py-1 rounded text-xs">Week {week}</span>
@@ -55,9 +54,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
         )}
       </main>
 
-      {/* Right Sidebar */}
       <WeekNavigator weeks={weekNumbers} />
-      
     </div>
   )
 }

@@ -11,17 +11,17 @@ export function Sidebar({ base = '/s' }: { base?: string }) {
       <h2 className="hidden md:block text-xs font-bold uppercase tracking-wider text-blue-darkest/50 mb-3 px-3">
         Subjects
       </h2>
-      <nav className="flex md:flex-col gap-1.5 md:space-y-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
+      <nav className="flex md:flex-col gap-1.5 md:space-y-1.5 overflow-x-auto md:overflow-visible md:pr-1.5 pb-1 md:pb-0">
         {SUBJECTS.map((s) => {
           const isActive = path.includes(`/${s}`)
           return (
             <Link
               key={s}
               href={`${base}/${s}`}
-              className={`shrink-0 rounded-lg px-3 py-2 md:py-2.5 text-sm font-bold transition-colors duration-200 ${
+              className={`shrink-0 rounded-lg px-3 py-2 md:py-2.5 text-sm font-bold transition-all duration-200 ${
                 isActive
-                  ? 'bg-blue-darkest text-white shadow-sm'
-                  : 'text-blue-darkest/80 hover:bg-blue-lighter/50 hover:text-blue-darkest'
+                  ? 'bg-blue-darkest text-white shadow-md md:translate-x-1'
+                  : 'text-blue-darkest/80 hover:bg-blue-lighter/50 hover:text-blue-darkest md:hover:translate-x-1'
               }`}
             >
               {s}

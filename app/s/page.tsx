@@ -9,7 +9,7 @@ export default function VisitorLanding() {
   return (
     <div className="relative pt-12 h-screen overflow-hidden bg-blue-darkest">
       
-      {/* Full-screen centered video, shifted slightly up for better balance */}
+      {/* Full-screen video below top bar, slightly raised without exposing bottom edge */}
       <video
         src="/intro.mp4"
         autoPlay
@@ -17,7 +17,7 @@ export default function VisitorLanding() {
         playsInline
         onEnded={() => setVideoEnded(true)}
         onError={() => setVideoEnded(true)}
-        className="fixed inset-0 pt-12 w-screen h-screen object-cover object-[center_35%] -translate-y-8 scale-105 z-0"
+        className="fixed top-12 left-0 right-0 bottom-0 w-screen h-[calc(100vh-3rem)] object-cover object-[center_40%] scale-110 -translate-y-4 z-0"
       />
 
       {/* Sidebar stays on left */}

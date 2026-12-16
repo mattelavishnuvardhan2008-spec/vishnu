@@ -9,7 +9,7 @@ export default function VisitorLanding() {
   return (
     <div className="relative pt-12 h-screen overflow-hidden bg-blue-darkest">
       
-      {/* Full-screen centered video (behind sidebar so logo is dead-center of monitor) */}
+      {/* Full-screen centered video, shifted slightly up for better balance */}
       <video
         src="/intro.mp4"
         autoPlay
@@ -17,7 +17,7 @@ export default function VisitorLanding() {
         playsInline
         onEnded={() => setVideoEnded(true)}
         onError={() => setVideoEnded(true)}
-        className="fixed inset-0 pt-12 w-screen h-screen object-cover z-0"
+        className="fixed inset-0 pt-12 w-screen h-screen object-cover object-[center_35%] -translate-y-8 scale-105 z-0"
       />
 
       {/* Sidebar stays on left */}
@@ -27,12 +27,12 @@ export default function VisitorLanding() {
 
       {/* Dark bottom gradient for text readability */}
       {videoEnded && (
-        <div className="fixed inset-x-0 bottom-0 h-64 bg-gradient-to-t from-blue-darkest via-blue-darkest/80 to-transparent z-10 pointer-events-none" />
+        <div className="fixed inset-x-0 bottom-0 h-56 bg-gradient-to-t from-blue-darkest via-blue-darkest/80 to-transparent z-10 pointer-events-none" />
       )}
 
       {/* Plain text prompt (no card) */}
       {videoEnded && (
-        <div className="fixed inset-x-0 bottom-10 z-20 animate-fadeIn flex flex-col items-center justify-center text-center px-6 w-full pointer-events-none">
+        <div className="fixed inset-x-0 bottom-8 z-20 animate-fadeIn flex flex-col items-center justify-center text-center px-6 w-full pointer-events-none">
           
           <div className="flex items-center justify-center gap-4">
             {/* Animated dashed arrow pointing left */}

@@ -26,3 +26,94 @@ html {
 .animate-fadeIn {
   animation: fadeIn 0.5s ease-out forwards;
 }
+
+/* --- Visitor Landing Responsive Video & Prompt --- */
+.visitor-video {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background-color: #E3F2FD;
+}
+
+.visitor-gradient {
+  display: none;
+}
+
+.visitor-prompt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  pointer-events: none;
+}
+
+.visitor-prompt-arrow {
+  color: #0D47A1;
+}
+
+.visitor-prompt-title {
+  color: #0D47A1;
+}
+
+.visitor-prompt-sub {
+  color: rgba(13, 71, 161, 0.75);
+}
+
+/* Laptop / Desktop landscape screens:
+   - Full-screen video behind sidebar (screen-centered, fixes one-sided look)
+   - 18% scale + 4.5% upward shift leaves 4.5% bottom bleed (bottom never breaks)
+   - Does NOT trigger on tall portrait phone desktop-site viewports (aspect < 4/3) */
+@media (min-aspect-ratio: 4/3) and (min-width: 768px) {
+  .visitor-video {
+    position: fixed;
+    top: 3rem;
+    left: 0;
+    width: 100vw;
+    height: calc(100dvh - 3rem);
+    max-height: none;
+    object-fit: cover;
+    object-position: center 42%;
+    transform: scale(1.18) translateY(-4.5%);
+    background-color: #0D47A1;
+  }
+
+  .visitor-gradient {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14rem;
+    background: linear-gradient(to top, #0D47A1, rgba(13, 71, 161, 0.85), transparent);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .visitor-prompt {
+    position: fixed;
+    bottom: 4rem;
+    z-index: 30;
+  }
+
+  .visitor-prompt-arrow {
+    color: #90CAF9;
+  }
+
+  .visitor-prompt-title {
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  .visitor-prompt-sub {
+    color: #90CAF9;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+}

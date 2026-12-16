@@ -6,8 +6,25 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Animation for the dashed arrow pointing to sidebar */
 @keyframes dash {
   to {
     stroke-dashoffset: -16;
   }
+}
+
+/* Smooth fade-in for text revealed after video ends */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
 }

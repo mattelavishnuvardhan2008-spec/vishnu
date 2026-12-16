@@ -7,9 +7,9 @@ export default function VisitorLanding() {
   const [videoEnded, setVideoEnded] = useState(false)
 
   return (
-    <div className="relative pt-12 h-screen overflow-hidden bg-blue-darkest">
+    <div className="relative pt-12 h-[100dvh] overflow-hidden bg-blue-darkest">
       
-      {/* Full-screen video below top bar, slightly raised without exposing bottom edge */}
+      {/* Full-bleed video: percentage scale + percentage translate guarantees bottom never breaks */}
       <video
         src="/intro.mp4"
         autoPlay
@@ -17,7 +17,7 @@ export default function VisitorLanding() {
         playsInline
         onEnded={() => setVideoEnded(true)}
         onError={() => setVideoEnded(true)}
-        className="fixed top-12 left-0 right-0 bottom-0 w-screen h-[calc(100vh-3rem)] object-cover object-[center_40%] scale-110 -translate-y-4 z-0"
+        className="fixed top-12 left-0 w-screen h-[calc(100dvh-3rem)] object-cover object-[center_65%] scale-[1.12] -translate-y-[4%] z-0"
       />
 
       {/* Sidebar stays on left */}
@@ -25,14 +25,14 @@ export default function VisitorLanding() {
         <Sidebar />
       </div>
 
-      {/* Dark bottom gradient for text readability */}
+      {/* Dark bottom gradient for smooth text readability */}
       {videoEnded && (
-        <div className="fixed inset-x-0 bottom-0 h-56 bg-gradient-to-t from-blue-darkest via-blue-darkest/80 to-transparent z-10 pointer-events-none" />
+        <div className="fixed inset-x-0 bottom-0 h-64 bg-gradient-to-t from-blue-darkest via-blue-darkest/85 to-transparent z-10 pointer-events-none" />
       )}
 
-      {/* Plain text prompt (no card) */}
+      {/* Text prompt lifted off the bottom edge */}
       {videoEnded && (
-        <div className="fixed inset-x-0 bottom-8 z-20 animate-fadeIn flex flex-col items-center justify-center text-center px-6 w-full pointer-events-none">
+        <div className="fixed inset-x-0 bottom-20 sm:bottom-24 z-20 animate-fadeIn flex flex-col items-center justify-center text-center px-6 w-full pointer-events-none">
           
           <div className="flex items-center justify-center gap-4">
             {/* Animated dashed arrow pointing left */}

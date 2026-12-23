@@ -3,6 +3,7 @@ export type Subject = (typeof SUBJECTS)[number]
 
 export const LANGUAGE_LABELS: Record<string, string> = {
   python: 'Python',
+  r: 'R',
   c: 'C',
   cpp: 'C++',
   java: 'Java',

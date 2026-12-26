@@ -4,7 +4,7 @@ A modern, lightweight web application designed to help students share and copy l
 
 This platform features a secure, password-protected Admin Dashboard where the admin can upload PDFs or images of code (which are automatically converted to copyable text via OCR), and a public Visitor interface where classmates can easily view, navigate, and copy the code for their labs.
 
-🌐 **Live Website:** [https://vishnu-alpha.vercel.app](https://vishnu-alpha.vercel.app)
+🌐 **Live Website:** [https://vishnu-code.vercel.app](https://vishnu-code.vercel.app)
 
 ---
 
@@ -17,6 +17,7 @@ This platform features a secure, password-protected Admin Dashboard where the ad
 * **Subject Management:** Upload code categorized by ML, OS, CM, DV, and CN.
 * **Publish & Draft:** Save code as a draft or publish it instantly for visitors.
 * **Individual Deletion:** Delete specific week codes easily from the admin panel.
+
 
 ### 🎓 Visitor Interface (Public)
 * **No Login Required:** Instant access for classmates.
